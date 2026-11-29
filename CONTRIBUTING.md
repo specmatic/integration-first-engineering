@@ -1,10 +1,13 @@
 # Contributing to Integration-First Engineering
 
-A ten-page, statically generated educational website with a browser-only architecture simulation. Node.js 20+; no application dependencies or backend required.
+A ten-page, statically generated educational website with a browser-only architecture simulation. Use Node.js 24, matching CI. There is no application backend; Sharp is a development dependency for generating sharing images.
+
+Agent-specific workflow, editorial constraints and technical pitfalls are documented in [AGENTS.md](AGENTS.md).
 
 ## Develop and verify
 
 ```sh
+npm ci
 npm run build
 npm run dev
 ```
@@ -12,13 +15,14 @@ npm run dev
 Open http://127.0.0.1:4173. After changes, rebuild and refresh.
 
 ```sh
+npm run build
 npm run check
 npm run lint
 npm test
-npm run build
+git diff --check
 ```
 
-`check` performs JavaScript syntax checks. `lint` checks whitespace. This JavaScript project does not require TypeScript checking. Tests cover workflow success, contract drift, declined payment semantics, all page links and specification reference consistency.
+Build before testing because tests read generated `dist/` files. `check` syntax-checks `src/build.mjs` and `src/app.js`. `lint` checks whitespace in `src/app.js`, `src/build.mjs`, `src/content.mjs` and `src/style.css`. CI runs build, check and test, but not lint. This JavaScript project does not require TypeScript checking. Tests cover workflow success, contract drift, declined payment semantics, all page links and specification reference consistency.
 
 ## Edit content
 
@@ -67,9 +71,9 @@ The selected combination uses editorial typography and architecture diagrams wit
 
 ## Assumptions and evidence
 
-The intended audience includes architects, experienced engineers, engineering leaders and teams using AI agents. The primary narrative is shared executable intent enabling independent implementation across architecture, development and operations. Operational verification uses deployment checks and runtime observations to inform changes to architectural intent; this website remains an educational resource, not a live operational monitoring tool. The site name is Integration-First Engineering.
+The intended audience includes architects, experienced engineers, engineering leaders and teams using AI agents. The primary narrative is shared executable intent enabling autonomous implementation across architecture, development and operations. Operational verification uses deployment checks and runtime observations to inform changes to architectural intent; this website remains an educational resource, not a live operational monitoring tool. The site name is Integration-First Engineering.
 
-The eight anonymised case studies are drawn from the supplied Specmatic_Detailed_Eight_Case_Studies.docx; they were not independently audited. The AI insurer engagement is ongoing. Reported customer outcomes and broader editorial implications are separated. These accounts do not establish adoption of Arazzo or the full Executable Architecture approach. No customer names, endorsements, signatories or adoption statistics are invented.
+The eight anonymised case studies are drawn from the supplied Specmatic_Detailed_Eight_Case_Studies.docx; they were not independently audited. The Fin-Tech company’s coding-agent engagement is ongoing. Reported customer outcomes and broader editorial implications are separated. These accounts do not establish adoption of Arazzo or the full Executable Architecture approach. No customer names, endorsements, signatories or adoption statistics are invented.
 
 The illustrative OpenAPI 3.1.0 and Arazzo 1.0.1 JSON structures were reviewed against https://spec.openapis.org/oas/v3.1.0.html and https://spec.openapis.org/arazzo/v1.0.1.html. Arazzo operation references resolve to the included OpenAPI operation. The examples deliberately demonstrate one payment step, not a full checkout backend.
 
@@ -83,7 +87,7 @@ Google Fonts are optional network requests with system fallbacks. No analytics, 
 
 ## Coding-agent content review
 
-The core narrative applies to engineers, independently operating AI coding agents and mixed teams. Homepage copy, principles, lifecycle, manifesto, adoption guidance, glossary and metadata make this explicit. The AI page describes a concrete multi-agent implementation and verification feedback loop. Case-study accounts retain the supplied facts; agent adoption is attributed only to the documented AI-native insurer engagement. Human accountability for shared intent and release decisions remains explicit.
+The core narrative applies to engineers, independently operating AI coding agents and mixed teams. The homepage introduces this audience once; agent-specific guidance explains the implications without repeating that introduction throughout generic copy. The AI page describes a concrete multi-agent implementation and verification feedback loop. Case-study accounts retain the supplied facts; agent adoption is attributed only to the documented Fin-Tech company engagement. Human accountability for shared intent and release decisions remains explicit.
 
 ## Architecture illustration and social sharing image
 
