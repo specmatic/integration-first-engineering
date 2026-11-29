@@ -3,6 +3,7 @@
 export const cases = [
   {
     id: 'ai-coding-agents', type: 'Fin-Tech company', focus: 'Agentic engineering',
+    homepage: {outcome: 'Coding agents build services in parallel against shared contracts, with automated checks catching drift early. Engagement ongoing.', cta: 'AI agents: Scale with alignment →'},
     title: 'Let agents build autonomously. Keep every service aligned.',
     summary: 'Give coding agents shared executable intent and independently verify the services they generate.',
     challenge: 'A Fin-Tech company needs many interconnected services to automate financial workflows. Parallel code generation accelerates implementation, but separate tasks can carry incompatible assumptions. Without shared behavioural expectations, faster generation can move the integration bottleneck downstream.',
@@ -13,6 +14,7 @@ export const cases = [
   },
   {
     id: 'asynchronous-pipeline', type: 'Transport organisation', focus: 'Asynchronous integration',
+    homepage: {outcome: 'A stalled AWS Lambda pipeline was working end-to-end in roughly two weeks using AsyncAPI and LocalStack.', cta: 'Data pipeline: Unblock the flow →'},
     title: 'Define the flow. Before the disconnects cost you.',
     summary: 'Make end-to-end message schemas and flows explicit before distributed pipeline stages drift apart.',
     challenge: 'Multiple teams and implementation partners were building AWS Lambda functions for a data pipeline without a shared, runnable definition of inputs, outputs, and message transformations. They could not get a single payload all the way through the pipeline, and debugging by redeploying to AWS after every tweak was slow and expensive.',
@@ -23,6 +25,7 @@ export const cases = [
   },
   {
     id: 'retail-modernisation', type: 'Leading retail enterprise', focus: 'Legacy modernisation',
+    homepage: {outcome: 'The backend replacement finished in half the originally estimated time while retaining the existing POS frontend.', cta: 'Retail: Modernise without disruption →'},
     title: 'Modernise the backend. Keep the tills ringing.',
     summary: 'Swap out legacy services behind stable API contracts without touching the in-store point-of-sale frontend.',
     challenge: 'A retailer needed to replace a business-critical legacy POS backend without rewriting the frontend at the same time or risking store downtime. A big-bang rewrite would have tied too many teams together and concentrated cutover risk.',
