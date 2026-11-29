@@ -21,7 +21,7 @@ segment([NSPoint(x:889,y:238),NSPoint(x:1089,y:238),NSPoint(x:1089,y:391),NSPoin
 for (x,y,name) in [(CGFloat(796),CGFloat(206),"Order"),(CGFloat(991),CGFloat(206),"Inventory"),(CGFloat(796),CGFloat(359),"Payment"),(CGFloat(991),CGFloat(359),"Shipping")]{rect(x,y,145,65,surface,line,5);text(name,x+16,y+19,125,19,ink,.medium);rect(x+122,y+13,6,6,accent,nil,3)}
 rect(895,293,140,36,bg,line,18);text("CONTRACTS",909,301,120,14,accent,.medium)
 segment([NSPoint(x:64,y:548),NSPoint(x:1136,y:548)],line)
-text("Build independently. Integrate confidently. Govern continuously.",64,572,900,18,muted)
+text("Execute intent. Build autonomously. Govern continuously.",64,572,900,18,muted)
 text("integrationfirst.org",950,572,220,18,accent)
 image.unlockFocus()
 let rep=NSBitmapImageRep(data:image.tiffRepresentation!)!

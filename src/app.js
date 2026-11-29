@@ -2,7 +2,7 @@ import {verifyPayment, executeCheckout} from './simulation.mjs';
 const stages=[
 ['1. Define the integration intent','No service code exists yet. OpenAPI specs define each boundary, and an Arazzo workflow captures the intended sequence.'],
 ['2. Run your business flow against mocks','Contract-backed, intelligent mocks stand in for all the services, so you can exercise the end-to-end flow before anyone writes an implementation.'],
-['3. Build all the services independently, in parallel','Different engineers and coding agents work on each service at the same time. Each against the same specs, without waiting on the others.'],
+['3. Build all the services autonomously, in parallel','Each service is built against the shared specs, in parallel, without waiting on other implementations.'],
 ['4. Catch contract drift before merge','Payment returns authorised as a string instead of a boolean. Contract verification reports the mismatch to the author during local or CI verification, before full-system integration.'],
 ['5. Replace mocks and re-verify','Progressively replace mocks with real implementations one by one, re-running the auto-generated workflow tests to check the specified interactions continue to work.']
 ];

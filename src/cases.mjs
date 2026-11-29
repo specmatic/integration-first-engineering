@@ -3,7 +3,7 @@
 export const cases = [
   {
     id: 'ai-coding-agents', type: 'AI-native insurance technology company', focus: 'Agentic engineering',
-    title: 'Let agents build independently. Keep every service aligned.',
+    title: 'Let agents build autonomously. Keep every service aligned.',
     summary: 'Give coding agents shared executable intent and independently verify the services they generate.',
     challenge: 'An AI-native insurer needs many interconnected services to automate insurance workflows. Parallel code generation accelerates implementation, but separate tasks can carry incompatible assumptions. Without shared behavioural expectations, faster generation can move the integration bottleneck downstream.',
     approach: ['Define API contracts and behavioural examples before implementation.', 'Give coding agents those contracts as explicit implementation requirements.', 'Allow multiple agents to generate separate services concurrently against shared interface expectations.', 'Run deterministic Specmatic contract verification against agent-generated services.', 'Focus human effort on API behaviours, examples and architecture, alongside review of implementation evidence.'],
