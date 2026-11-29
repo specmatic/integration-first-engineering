@@ -7,7 +7,7 @@ export const practices = [
   {
     "name": "Behaviour-Driven Development",
     "contribution": "Shared understanding of behaviour through business scenarios and concrete examples.",
-    "connection": "A scenario such as “declined payment leaves the order unconfirmed” informs expected cross-service behaviour. Executable workflows can verify the specified interactions behind that scenario; they do not replace the collaborative discovery that BDD provides."
+    "connection": "A scenario such as “declined payment leaves the order unconfirmed” defines expected cross-service behaviour. Executable workflows can verify the specified interactions behind that scenario; they do not replace the collaborative discovery that BDD provides."
   },
   {
     "name": "Chaos engineering",
@@ -17,17 +17,17 @@ export const practices = [
   {
     "name": "Contract-Driven Development",
     "contribution": "Executable consumer–provider expectations and compatibility checks.",
-    "connection": "Verify each independently implemented service against agreed interface expectations. Combine that evidence with workflow verification across participating services."
+    "connection": "Verify each independently implemented service against agreed interface expectations in isolation, then combine those checks with workflow verification across the services that collaborate."
   },
   {
     "name": "Domain-Driven Design",
     "contribution": "Shared domain language, bounded contexts and relationships.",
-    "connection": "Domain boundaries give interactions meaning. Capture the agreed expectations across those boundaries in executable contracts and workflows."
+    "connection": "Domain boundaries give interactions clear meaning. Capture the agreed expectations across those boundaries in executable contracts and workflows."
   },
   {
     "name": "Evolutionary architecture",
     "contribution": "Fitness functions that check architectural characteristics as systems change.",
-    "connection": "Contract and workflow checks can contribute to fitness functions, keeping specified compatibility and interaction expectations visible as implementations evolve."
+    "connection": "Contract and workflow checks act as automated fitness functions for compatibility, flagging breaking boundary changes as services evolve."
   },
   {
     "name": "Formal methods · TLA+",
@@ -47,11 +47,11 @@ export const practices = [
   {
     "name": "Spec-Driven Development",
     "contribution": "Explicit specifications that guide implementation and verification.",
-    "connection": "Give engineers and coding agents specified behaviour to implement. Include executable cross-system interaction expectations so independent implementations share system-level intent as well as component requirements."
+    "connection": "Specifications guide implementation and verification; executable cross-service workflows make shared integration expectations explicit."
   },
   {
     "name": "Test-Driven Development",
     "contribution": "Tests that guide small implementation and refactoring steps.",
-    "connection": "Engineers and coding agents can use TDD to implement each service while shared contracts and workflows check compatibility beyond its local tests."
+    "connection": "Use TDD for internal service design and unit tests while shared contracts and workflows check compatibility at the boundaries."
   }
 ];

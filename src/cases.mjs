@@ -8,77 +8,77 @@ export const cases = [
     challenge: 'An AI-native insurer needs many interconnected services to automate insurance workflows. Parallel code generation accelerates implementation, but separate tasks can carry incompatible assumptions. Without shared behavioural expectations, faster generation can move the integration bottleneck downstream.',
     approach: ['Define API contracts and behavioural examples before implementation.', 'Give coding agents those contracts as explicit implementation requirements.', 'Allow multiple agents to generate separate services concurrently against shared interface expectations.', 'Run deterministic Specmatic contract verification against agent-generated services.', 'Focus human effort on API behaviours, examples and architecture, alongside review of implementation evidence.'],
     outcome: 'An ongoing engagement demonstrates specification-first, parallel agent implementation with independent contract verification. Early observations indicate shorter development time and strong conformance to specified contracts; final productivity and programme-wide outcomes are not yet established.',
-    benefits: 'The broader opportunity is to scale implementation without making prompts the only source of alignment. Shared contracts give agents a common target and engineers a repeatable way to assess their output.',
+    benefits: 'Prompts alone are a fragile way to coordinate multiple services. Shared contracts give agents an unambiguous target and give engineers a repeatable check on what the agents produce.',
     note: 'Ongoing engagement. No fully autonomous generate-test-repair loop or final productivity multiplier is established. Contract conformance does not establish exhaustive business correctness, security or performance.'
   },
   {
     id: 'asynchronous-pipeline', type: 'Major international airline', focus: 'Asynchronous integration',
     title: 'Define the flow. Before the disconnects cost you.',
-    summary: 'Make the end-to-end message flow explicit before independently built pipeline stages drift apart.',
-    challenge: 'Multiple teams and implementation partners built AWS Lambda functions for a distributed data pipeline without a shared executable definition of inputs, outputs and transformation expectations. The organisation struggled to pass even one payload reliably through the complete pipeline. Repeated AWS deployment made diagnosis slow and costly: working parts did not add up to a working flow.',
-    approach: ['Define AsyncAPI specifications for pipeline stages, including inbound messages, reply topics, schemas and expected interactions.', 'Connect the specifications to expose the end-to-end message flow and clarify expectations across teams.', 'Use LocalStack to execute and verify individual Lambda functions locally.', 'Reuse the AsyncAPI contracts for integration verification locally and in AWS.'],
-    outcome: 'The full pipeline was reported to be functioning within approximately two weeks of the engagement. Local verification reduced dependence on repeated full-cloud deployments for development feedback.',
-    benefits: 'The lesson is architectural as well as technical: define the complete flow before distributing the implementation. Executable expectations let engineers and implementation partners reason about each stage in the context of the whole.',
-    note: 'The approximate two-week interval is engagement-reported; its exact measurement boundary requires confirmation. This case uses AsyncAPI and LocalStack, not an established Arazzo implementation.'
+    summary: 'Make end-to-end message schemas and flows explicit before distributed pipeline stages drift apart.',
+    challenge: 'Multiple teams and implementation partners were building AWS Lambda functions for a data pipeline without a shared, runnable definition of inputs, outputs, and message transformations. They could not get a single payload all the way through the pipeline, and debugging by redeploying to AWS after every tweak was slow and expensive.',
+    approach: ['Write AsyncAPI specs for each pipeline stage, covering inbound messages, reply topics, and payload schemas.', 'Connect the specs to map out the end-to-end message flow across teams.', 'Use LocalStack to run and test individual Lambda functions locally against those specs.', 'Reuse the same AsyncAPI contracts for integration checks both locally and in AWS.'],
+    outcome: 'The end-to-end pipeline was working in roughly two weeks, according to the engagement report, while local verification reduced dependence on repeated cloud deployments.',
+    benefits: 'Define the message flow before splitting up the work. When every team can run its stage locally against the same contract, working parts actually add up to a working pipeline.',
+    note: 'Two-week turnaround is engagement-reported; this pipeline used AsyncAPI and LocalStack.'
   },
   {
     id: 'retail-modernisation', type: 'Leading retail enterprise', focus: 'Legacy modernisation',
     title: 'Modernise the backend. Keep the tills ringing.',
-    summary: 'Replace legacy implementations behind stable contracts while preserving the existing point-of-sale experience.',
-    challenge: 'A retailer needed to replace a business-critical legacy POS backend without forcing simultaneous frontend replacement or disrupting store operations. A large coordinated rewrite would concentrate risk and make progress depend on many teams moving together.',
-    approach: ['Capture the behaviour expected by the existing POS frontend in stable API contracts.', 'Use contract-backed mocks to let backend teams implement replacement microservices in parallel.', 'Continuously verify replacement services against the agreed contracts before integration.', 'Reuse the same contracts during later frontend modernisation.'],
-    outcome: 'The modernisation programme was reportedly completed in half the originally estimated time. Contract-driven parallel delivery helped reduce dependency bottlenecks while supporting business continuity.',
-    benefits: 'The contracts became durable architectural assets: the business-facing experience could remain stable while the technology behind it changed. That separates modernisation decisions from a single enterprise-wide cutover.',
-    note: 'The schedule outcome is programme-reported against an original estimate. It is not a measured reduction in effort, and the evidence does not attribute all time savings exclusively to Specmatic.'
+    summary: 'Swap out legacy services behind stable API contracts without touching the in-store point-of-sale frontend.',
+    challenge: 'A retailer needed to replace a business-critical legacy POS backend without rewriting the frontend at the same time or risking store downtime. A big-bang rewrite would have tied too many teams together and concentrated cutover risk.',
+    approach: ['Capture what the existing POS frontend expects in stable API contracts.', 'Spin up contract-backed mocks so backend teams can build replacement microservices in parallel.', 'Verify each replacement service continuously against those contracts before connecting it.', 'Reuse the same contracts later when modernising the frontend.'],
+    outcome: 'The modernisation programme finished in half the originally estimated time, with contract-backed mocks enabling parallel backend delivery.',
+    benefits: 'The contracts outlived the migration itself: the store-facing experience stayed untouched while the backend changed underneath. Stable interfaces separated backend replacement from later frontend modernisation.',
+    note: 'Time savings are programme-reported against the original estimate.'
   },
   {
     id: 'global-insurance', type: 'Global insurance provider', focus: 'Global delivery and governance',
     title: 'Standardise the experience. Not the implementation.',
-    summary: 'Keep a common customer experience while country teams retain implementation and regulatory flexibility.',
-    challenge: 'A common global insurance frontend depended on separately developed country backends, each serving local systems and regulatory obligations. Coordinated releases were exposed to uneven implementation readiness and limited visibility into which capabilities had actually been verified.',
-    approach: ['Establish a common GraphQL-facing interface and domain-specific API specifications for country implementations.', 'Let frontend teams use contract-backed virtual services while local backend teams implement independently.', 'Verify each backend against its agreed interface using Specmatic contract tests.', 'Aggregate operation-level provider coverage by country and team in Specmatic Insights.'],
-    outcome: 'The programme gained evidence-based visibility into verified operations and coverage gaps. Teams could proceed in parallel, while programme leaders could identify lagging capabilities earlier and intervene before coordinated releases.',
-    benefits: 'Global consistency need not require identical local implementations. A shared interface and visible verification evidence provide a practical foundation for local autonomy with central coordination.',
-    note: 'No quantified launch acceleration is established. Contract coverage is evidence about verified interface behaviour, not complete business readiness, regulatory compliance or production launch approval.'
+    summary: 'Give local teams implementation and regulatory freedom while keeping a single customer-facing interface.',
+    challenge: 'A global insurance frontend relied on separately built country backends, each tied to local legacy systems and regulations. Programme leads needed a clear picture of which country API operations met the shared interface expectations.',
+    approach: ['Define a common GraphQL interface and domain API specs for country teams to implement.', 'Let frontend teams build against contract-backed virtual services while country backends progressed on their own schedules.', 'Verify each country backend against the shared interface using Specmatic contract tests.', 'Roll up operation-level test coverage by country and team in Specmatic Insights.'],
+    outcome: 'Programme leads got live visibility into which operations passed and which were lagging, letting them spot gaps early instead of discovering them during release integration.',
+    benefits: 'Global consistency need not require identical local implementations. A shared contract plus visible verification evidence provide a practical foundation for local team autonomy without leaving central leads in the dark.',
+    note: 'Contract coverage tracks verified API operations; it does not cover local regulatory sign-off or production readiness.'
   },
   {
     id: 'parallel-mobile-testing', type: 'Major bank', focus: 'Parallel testing and security',
     title: 'Test in parallel. Keep security intact.',
-    summary: 'Decouple mobile automation from backend availability without exposing protected backend APIs.',
-    challenge: 'Mobile automation needed to run outside a secure corporate network, while backend APIs could not be exposed publicly without security approval. Live dependencies and unstable test data also made automation unreliable. Testing needed to progress independently while the backend remained protected.',
-    approach: ['Reuse API specifications already used for contract testing, together with representative example payloads.', 'Package specifications, examples and Specmatic into a portable Docker image without production application code.', 'Run contract-backed virtual services with stable responses in place of live backend dependencies.', 'Execute mobile automation against those services independently of backend availability and test-data fluctuations.'],
-    outcome: 'The team reported that its complete automation suite went green for the first time. Mobile testing could run outside the secure network without exposing the underlying backend APIs.',
-    benefits: 'Contract-backed virtualisation supports parallel progress: test execution need not wait for live backend access. Reusing the specifications that verify real implementations also gives the virtual services an explicit behavioural foundation.',
-    note: 'Specifications and sample payloads require appropriate review or sanitisation for external use. This account does not establish blanket security approval or complete production behaviour coverage.'
+    summary: 'Package API specs and sample payloads into a portable mock container so mobile automation can run anywhere.',
+    challenge: 'Mobile test automation needed to run outside the bank’s corporate network, where exposing live backend APIs wasn’t allowed without lengthy security sign-off. Even internally, flaky dependencies and shifting test data kept breaking the suite.',
+    approach: ['Reuse existing OpenAPI contract specs along with sanitised example payloads.', 'Bundle the specs, examples, and Specmatic into a portable Docker image with zero production code.', 'Run contract-backed virtual services with deterministic responses in place of the live backend.', 'Point mobile automation at the containerised mocks instead of waiting on backend availability.'],
+    outcome: 'The bank’s full mobile automation suite went green for the first time, running outside the secure network without exposing any internal backend APIs.',
+    benefits: 'Because the mocks are generated from the same contracts that verify the real backend, mobile tests get stable data, while backend contract checks provide evidence that specified behaviour remains aligned.',
+    note: 'Sample payloads still require sanitisation before leaving a secure network.'
   },
   {
     id: 'delivery-governance', type: 'Leading telecommunications provider', focus: 'Delivery governance',
     title: 'Govern delivery. Make expectations executable.',
     summary: 'Give implementation partners a clear target and make acceptance depend on verification evidence.',
-    challenge: 'Outsourced implementation suffered from incomplete requirements, unexamined edge cases and ambiguous resilience expectations. Vendors returned services with gaps, leading to disputes, rework and late integration testing. Delivery governance needed clearer expectations on both sides of the engagement.',
-    approach: ['Define API specifications and behavioural expectations before commissioning implementation.', 'Share the agreed specification as an executable acceptance contract with implementation partners.', 'Let vendors verify happy paths, errors and applicable resilience expectations during development.', 'Require verification reports showing conformance to the agreed criteria.', 'Use repeatable evidence to inform acceptance and integration decisions.'],
-    outcome: 'The customer reported a 60% reduction in delivery cycle time. Clearer internal requirements and executable acceptance expectations gave vendors a concrete target and made delivery discussions evidence-based.',
-    benefits: 'Governance starts when expectations are agreed, not when a delivery is submitted. Executable contracts connect requirements, implementation guidance and acceptance evidence across organisational boundaries.',
-    note: 'The exact measurement boundary of the reported 60% reduction requires confirmation. Conformance evidence supports acceptance against specified criteria; it does not establish that every requirement has been captured.'
+    challenge: 'Outsourced vendors kept returning services with missing edge cases, inconsistent error handling, and misunderstood requirements—leading to long rework cycles and late integration surprises.',
+    approach: ['Define API specs and behavioural examples before commissioning implementation.', 'Share the executable contract with implementation partners as the acceptance target.', 'Let vendors test happy paths, error cases, and resilience expectations locally as they develop.', 'Require passing contract verification reports as part of handover.'],
+    outcome: 'The telco reported a 60% reduction in delivery cycle time, using shared runnable acceptance checks to make delivery expectations explicit.',
+    benefits: 'Acceptance criteria and governance belong at the start of a vendor engagement, not in a post-delivery bug triage. Executable contracts turn requirements into something a partner can run on day one.',
+    note: 'The 60% cycle-time reduction is customer-reported; contracts only check the behaviours explicitly written into the spec.'
   },
   {
     id: 'ephemeral-environments', type: 'Major bank', focus: 'Testing infrastructure',
     title: 'Shrink the test environment. Expand integration confidence.',
-    summary: 'Exercise immediate real integrations while virtualising distant dependencies instead of deploying the entire service graph.',
-    challenge: 'Five large shared integration environments created persistent infrastructure demand and substantial testing and release coordination overhead. The bank wanted earlier feedback and smaller environments without simply removing meaningful verification.',
-    approach: ['Move contract, component and lightweight performance checks into local development and CI.', 'Provision ephemeral environments containing the service under test and its immediate real neighbours.', 'Virtualise more distant dependencies with Specmatic to keep each environment proportionate to the test.', 'Provision lightweight environments in approximately one minute, run the checks and tear them down.', 'Retain shared environments for broader verification after earlier checks have stabilised individual services.'],
-    outcome: 'The bank reduced its shared integration environments from five to two, retiring three environments. The account also reports lower central testing staffing requirements and fewer late integration surprises.',
-    benefits: 'Make the environment fit the scope of the test. Combining real immediate integrations with contract-backed distant dependencies creates a practical path to smaller, on-demand verification environments.',
-    note: 'Five-to-two is the reported environment reduction. Shared integration and broader end-to-end checks were retained. Infrastructure spending estimates are omitted pending currency and realised-cost confirmation.'
+    summary: 'Run real immediate neighbours and contract-backed mocks for distant service dependencies instead of deploying the entire service graph.',
+    challenge: 'Five massive shared integration environments ate up infrastructure budget and required constant release coordination. The bank wanted faster, cheaper feedback without sacrificing real integration checks.',
+    approach: ['Shift contract, component, and lightweight performance checks into local dev and CI.', 'Spin up ephemeral environments containing only the service under test and its immediate neighbours.', 'Virtualise everything further downstream with Specmatic mocks.', 'Provision each lightweight environment in roughly a minute, run the suite, and tear it down.', 'Retain shared environments for broader verification after earlier checks have stabilised individual services.'],
+    outcome: 'The bank retired three of its five shared integration environments, reduced central test-support overhead, and caught integration bugs much earlier.',
+    benefits: 'Right-size the test environment to what you’re actually testing. Combining real immediate integrations with contract-backed distant dependencies creates a practical path to smaller, on-demand verification environments.',
+    note: 'Shared environments were reduced from five to two; broader end-to-end checks still run in the remaining two.'
   },
   {
     id: 'industry-standards', type: 'Telecommunications standards organisation', focus: 'Ecosystem conformance',
     title: 'Publish the standard. Make interoperability executable.',
-    summary: 'Align specifications, reference virtual services and conformance tests around shared API expectations.',
-    challenge: 'A published API standard alone does not tell an ecosystem everything it needs to implement consistently. Members also need usable documentation, reference behaviour and conformance tests. Producing this collection of assets traditionally took six to nine months for a new API.',
-    approach: ['Support collaborative design of standardised API specifications.', 'Validate specifications and behavioural expectations during design.', 'Provide virtual services as interactive reference implementations before members build their own services.', 'Create executable conformance testing toolkits for members and vendors.', 'Keep guides, reference behaviour and conformance checks aligned with the shared API definitions.'],
-    outcome: 'The standards-development process, including the required supporting artefacts, was reportedly reduced from six to nine months to less than six weeks.',
-    benefits: 'Executable expectations can serve an ecosystem as well as one organisation. Reference virtual services help members learn through interaction; conformance checks give implementers a common way to assess their work.',
-    note: 'The reported outcome concerns a telecommunications standards engagement. Passing conformance tests provides evidence within their tested scope; it does not establish universal interoperability or automatic certification.'
+    summary: 'Generate reference mocks and conformance test suites directly from standardised API specs.',
+    challenge: 'Publishing a written API standard isn’t enough for an industry ecosystem—members also need documentation, a reference server to test against, and a conformance suite. Producing all of those artefacts used to take six to nine months per API.',
+    approach: ['Co-design standardised API specs with built-in validation during authoring.', 'Publish contract-backed virtual services as interactive reference servers before any member builds an implementation.', 'Ship executable conformance toolkits generated from the same specs.', 'Keep docs, reference mocks, and conformance tests synced to one source of truth.'],
+    outcome: 'Turnaround for a new API standard and its supporting reference and conformance artefacts dropped from 6–9 months to under 6 weeks.',
+    benefits: 'When the spec itself drives both the reference server and the conformance suite, ecosystem members can test against the standard immediately, giving members a consistent, executable reference for specified behaviour.',
+    note: 'Reported within a telecom standards programme; passing conformance tests covers the specified scenarios, not full production certification.'
   }
 ];
