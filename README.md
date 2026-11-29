@@ -53,8 +53,8 @@ Give each agent both a service contract to implement and a system workflow to pa
 
 Explore eight anonymised customer experiences, including:
 
-- **Let agents build autonomously. Keep every service aligned.** Specification-first implementation and independent contract verification at an AI-native insurer.
-- **Define the flow. Before the disconnects cost you.** Shared expectations across an airline’s asynchronous data pipeline.
+- **Let agents build autonomously. Keep every service aligned.** Specification-first implementation and independent contract verification at a Fin-Tech company.
+- **Define the flow. Before the disconnects cost you.** Shared expectations across a transport organisation’s asynchronous data pipeline.
 - **Modernise the backend. Keep the tills ringing.** Stable contracts supporting incremental retail POS modernisation.
 - **Standardise the experience. Not the implementation.** A shared customer experience across independently implemented country backends.
 

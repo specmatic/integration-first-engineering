@@ -2,17 +2,17 @@
 // Broader implications are editorial interpretation, separate from reported outcomes.
 export const cases = [
   {
-    id: 'ai-coding-agents', type: 'AI-native insurance technology company', focus: 'Agentic engineering',
+    id: 'ai-coding-agents', type: 'Fin-Tech company', focus: 'Agentic engineering',
     title: 'Let agents build autonomously. Keep every service aligned.',
     summary: 'Give coding agents shared executable intent and independently verify the services they generate.',
-    challenge: 'An AI-native insurer needs many interconnected services to automate insurance workflows. Parallel code generation accelerates implementation, but separate tasks can carry incompatible assumptions. Without shared behavioural expectations, faster generation can move the integration bottleneck downstream.',
+    challenge: 'A Fin-Tech company needs many interconnected services to automate financial workflows. Parallel code generation accelerates implementation, but separate tasks can carry incompatible assumptions. Without shared behavioural expectations, faster generation can move the integration bottleneck downstream.',
     approach: ['Define API contracts and behavioural examples before implementation.', 'Give coding agents those contracts as explicit implementation requirements.', 'Allow multiple agents to generate separate services concurrently against shared interface expectations.', 'Run deterministic Specmatic contract verification against agent-generated services.', 'Focus human effort on API behaviours, examples and architecture, alongside review of implementation evidence.'],
     outcome: 'An ongoing engagement demonstrates specification-first, parallel agent implementation with independent contract verification. Early observations indicate shorter development time and strong conformance to specified contracts; final productivity and programme-wide outcomes are not yet established.',
     benefits: 'Prompts alone are a fragile way to coordinate multiple services. Shared contracts give agents an unambiguous target and give engineers a repeatable check on what the agents produce.',
     note: 'Ongoing engagement. No fully autonomous generate-test-repair loop or final productivity multiplier is established. Contract conformance does not establish exhaustive business correctness, security or performance.'
   },
   {
-    id: 'asynchronous-pipeline', type: 'Major international airline', focus: 'Asynchronous integration',
+    id: 'asynchronous-pipeline', type: 'Transport organisation', focus: 'Asynchronous integration',
     title: 'Define the flow. Before the disconnects cost you.',
     summary: 'Make end-to-end message schemas and flows explicit before distributed pipeline stages drift apart.',
     challenge: 'Multiple teams and implementation partners were building AWS Lambda functions for a data pipeline without a shared, runnable definition of inputs, outputs, and message transformations. They could not get a single payload all the way through the pipeline, and debugging by redeploying to AWS after every tweak was slow and expensive.',
@@ -32,22 +32,22 @@ export const cases = [
     note: 'Time savings are programme-reported against the original estimate.'
   },
   {
-    id: 'global-insurance', type: 'Global insurance provider', focus: 'Global delivery and governance',
+    id: 'global-insurance', type: 'Fin-Tech enterprise', focus: 'Global delivery and governance',
     title: 'Standardise the experience. Not the implementation.',
     summary: 'Give local teams implementation and regulatory freedom while keeping a single customer-facing interface.',
-    challenge: 'A global insurance frontend relied on separately built country backends, each tied to local legacy systems and regulations. Programme leads needed a clear picture of which country API operations met the shared interface expectations.',
+    challenge: 'A global Fin-Tech frontend relied on separately built country backends, each tied to local legacy systems and regulations. Programme leads needed a clear picture of which country API operations met the shared interface expectations.',
     approach: ['Define a common GraphQL interface and domain API specs for country teams to implement.', 'Let frontend teams build against contract-backed virtual services while country backends progressed on their own schedules.', 'Verify each country backend against the shared interface using Specmatic contract tests.', 'Roll up operation-level test coverage by country and team in Specmatic Insights.'],
     outcome: 'Programme leads got live visibility into which operations passed and which were lagging, letting them spot gaps early instead of discovering them during release integration.',
     benefits: 'Global consistency need not require identical local implementations. A shared contract plus visible verification evidence provide a practical foundation for local team autonomy without leaving central leads in the dark.',
     note: 'Contract coverage tracks verified API operations; it does not cover local regulatory sign-off or production readiness.'
   },
   {
-    id: 'parallel-mobile-testing', type: 'Major bank', focus: 'Parallel testing and security',
+    id: 'parallel-mobile-testing', type: 'Financial services organisation', focus: 'Parallel testing and security',
     title: 'Test in parallel. Keep security intact.',
     summary: 'Package API specs and sample payloads into a portable mock container so mobile automation can run anywhere.',
-    challenge: 'Mobile test automation needed to run outside the bank’s corporate network, where exposing live backend APIs wasn’t allowed without lengthy security sign-off. Even internally, flaky dependencies and shifting test data kept breaking the suite.',
+    challenge: 'Mobile test automation needed to run outside the organisation’s corporate network, where exposing live backend APIs wasn’t allowed without lengthy security sign-off. Even internally, flaky dependencies and shifting test data kept breaking the suite.',
     approach: ['Reuse existing OpenAPI contract specs along with sanitised example payloads.', 'Bundle the specs, examples, and Specmatic into a portable Docker image with zero production code.', 'Run contract-backed virtual services with deterministic responses in place of the live backend.', 'Point mobile automation at the containerised mocks instead of waiting on backend availability.'],
-    outcome: 'The bank’s full mobile automation suite went green for the first time, running outside the secure network without exposing any internal backend APIs.',
+    outcome: 'The organisation’s full mobile automation suite went green for the first time, running outside the secure network without exposing any internal backend APIs.',
     benefits: 'Because the mocks are generated from the same contracts that verify the real backend, mobile tests get stable data, while backend contract checks provide evidence that specified behaviour remains aligned.',
     note: 'Sample payloads still require sanitisation before leaving a secure network.'
   },
@@ -62,23 +62,23 @@ export const cases = [
     note: 'The 60% cycle-time reduction is customer-reported; contracts only check the behaviours explicitly written into the spec.'
   },
   {
-    id: 'ephemeral-environments', type: 'Major bank', focus: 'Testing infrastructure',
+    id: 'ephemeral-environments', type: 'Financial services organisation', focus: 'Testing infrastructure',
     title: 'Shrink the test environment. Expand integration confidence.',
     summary: 'Run real immediate neighbours and contract-backed mocks for distant service dependencies instead of deploying the entire service graph.',
-    challenge: 'Five massive shared integration environments ate up infrastructure budget and required constant release coordination. The bank wanted faster, cheaper feedback without sacrificing real integration checks.',
+    challenge: 'Five massive shared integration environments ate up infrastructure budget and required constant release coordination. The organisation wanted faster, cheaper feedback without sacrificing real integration checks.',
     approach: ['Shift contract, component, and lightweight performance checks into local dev and CI.', 'Spin up ephemeral environments containing only the service under test and its immediate neighbours.', 'Virtualise everything further downstream with Specmatic mocks.', 'Provision each lightweight environment in roughly a minute, run the suite, and tear it down.', 'Retain shared environments for broader verification after earlier checks have stabilised individual services.'],
-    outcome: 'The bank retired three of its five shared integration environments, reduced central test-support overhead, and caught integration bugs much earlier.',
+    outcome: 'The organisation retired three of its five shared integration environments, reduced central test-support overhead, and caught integration bugs much earlier.',
     benefits: 'Right-size the test environment to what you’re actually testing. Combining real immediate integrations with contract-backed distant dependencies creates a practical path to smaller, on-demand verification environments.',
     note: 'Shared environments were reduced from five to two; broader end-to-end checks still run in the remaining two.'
   },
   {
-    id: 'industry-standards', type: 'Telecommunications standards organisation', focus: 'Ecosystem conformance',
+    id: 'industry-standards', type: 'Industry standards organisation', focus: 'Ecosystem conformance',
     title: 'Publish the standard. Make interoperability executable.',
     summary: 'Generate reference mocks and conformance test suites directly from standardised API specs.',
     challenge: 'Publishing a written API standard isn’t enough for an industry ecosystem—members also need documentation, a reference server to test against, and a conformance suite. Producing all of those artefacts used to take six to nine months per API.',
     approach: ['Co-design standardised API specs with built-in validation during authoring.', 'Publish contract-backed virtual services as interactive reference servers before any member builds an implementation.', 'Ship executable conformance toolkits generated from the same specs.', 'Keep docs, reference mocks, and conformance tests synced to one source of truth.'],
     outcome: 'Turnaround for a new API standard and its supporting reference and conformance artefacts dropped from 6–9 months to under 6 weeks.',
     benefits: 'When the spec itself drives both the reference server and the conformance suite, ecosystem members can test against the standard immediately, giving members a consistent, executable reference for specified behaviour.',
-    note: 'Reported within a telecom standards programme; passing conformance tests covers the specified scenarios, not full production certification.'
+    note: 'Reported within an industry standards programme; passing conformance tests covers the specified scenarios, not full production certification.'
   }
 ];
