@@ -1,92 +1,83 @@
 # Integration-First Engineering
 
-A ten-page, statically generated educational website with a browser-only architecture simulation. Node.js 20+; no application dependencies or backend required.
+## Execute your integrations before you implement them.
 
-## Develop and verify
+Define how your systems should work together. Give engineers and AI coding agents shared executable intent. Build independently. Verify across architecture, development and operations.
 
-```sh
-npm run build
-npm run dev
-```
+**[Explore Integration-First Engineering](https://integrationfirst.org/) · [Read the manifesto](https://integrationfirst.org/manifesto/) · [Try the interactive architecture simulation](https://integrationfirst.org/how-it-works/#architecture-demo)**
 
-Open http://127.0.0.1:4173. After changes, rebuild and refresh.
+![Integration-First Engineering: execute your integrations before you implement them.](src/assets/social-preview-v1.png)
 
-```sh
-npm run check
-npm run lint
-npm test
-npm run build
-```
+## Individually correct does not mean collectively compatible.
 
-`check` performs JavaScript syntax checks. `lint` checks whitespace. This JavaScript project does not require TypeScript checking. Tests cover workflow success, contract drift, declined payment semantics, all page links and specification reference consistency.
+Your services pass their tests. Your system still breaks.
 
-## Edit content
+Engineers and AI coding agents can independently build sound components with incompatible assumptions. A field changes. An error means something different. A workflow fails between the boundaries.
 
-- `src/practices.mjs`: alphabetically listed complementary practices, contributions and connections to Integration-First.
-- `src/cases.mjs`: eight case-study narratives, reported outcomes and evidence notes.
-- `src/content.mjs`: manifesto, principles, lifecycle, comparisons, case studies, adoption steps and glossary.
-- `src/build.mjs`: page composition, educational prose, metadata, standards links and illustrative specifications.
-- `src/style.css`: design tokens, themes and responsive layouts.
-- `src/app.js`: interactive presentation and stage controls.
-- `src/simulation.mjs`: pure checkout model and Payment contract check.
+Integration-First Engineering makes those interaction expectations executable before implementations exist, then continuously verifies that implementations remain aligned as the system evolves.
 
-The generator writes `dist/`. Edit source files rather than generated pages. Each page has a meaningful directory URL, canonical and Open Graph metadata. Sitemap and robots.txt are generated alongside assets. Set `SITE_URL` if the production domain changes.
+**Integration is a design property, not just a testing concern.**
 
-## Architecture and deployment
+## Don’t just draw your architecture. Run it.
 
-Static HTML generation uses reusable composition functions, shared content data and small browser ES modules. No framework hydration, runtime backend, credentials or application dependencies are required.
+Executable Architecture brings together two levels of shared intent:
 
-### GitHub Pages
+- **Executable contracts:** how an individual consumer and provider should interact.
+- **Executable integrations:** how multiple services participate in a business workflow.
 
-Repository: https://github.com/specmatic/integration-first-engineering
+Describe interfaces, capture the workflow and execute the intended interactions against intelligent mocks. Engineers and coding agents can then implement services independently against the same expectations. Progressively replace mocks with real implementations while continuing to verify compatibility.
 
-Live URL: https://specmatic.github.io/integration-first-engineering/
+Executing against mocks validates specified interactions and assumptions. Real integration, end-to-end, security, performance and production validation remain necessary.
 
-The `.github/workflows/pages.yml` workflow builds and tests pull requests. Pushes to `main` and manual runs also deploy `dist/` to GitHub Pages. In repository Settings → Pages, the publishing source must be GitHub Actions. The workflow uses GitHub's short-lived token; no repository secrets are required.
+[Explore Executable Architecture](https://integrationfirst.org/executable-architecture/)
 
-The Pages configuration supplies the production URL to the build. `SITE_URL` controls canonical URLs, sitemap URLs and the path prefix for navigation, assets and downloads. The default is the GitHub project URL above. To build for a root custom domain:
+## Build independently. Integrate confidently. Govern continuously.
 
-```sh
-SITE_URL=https://example.org npm run build
-SITE_URL=https://example.org npm test
-```
+**Build independently.** Give engineers, coding agents and mixed teams shared contracts and intelligent mocks so they can implement in parallel without waiting for running dependencies.
 
-Configure the custom domain and DNS in GitHub Pages settings. The deployment workflow reads that domain from the Pages configuration automatically. Keep local build, test and preview commands on the same `SITE_URL` value.
+**Integrate confidently.** Verify changes against executable contracts and workflows. Detect integration drift close to its source and return failures to the engineer or agent responsible for the change.
 
-`npm run dev` serves the project at http://127.0.0.1:4173/integration-first-engineering/ by default. It redirects `/` there. Generated `dist/` is ignored in Git; Actions rebuilds it from source. This repository does not include the original Sites hosting identity or credentials. The existing Sites deployment is maintained separately.
+**Govern continuously.** Make readiness and compatibility visible through verification evidence. Feed deployment and runtime observations back into contracts, workflows and architecture.
 
-## Design decisions
+[Explore the principles](https://integrationfirst.org/principles/)
 
-Three directions were considered:
+## AI accelerates implementation. Integration-First keeps it aligned.
 
-- Editorial engineering manifesto: strong hierarchy and memorable ideas; less room for hands-on learning.
-- Interactive architectural lesson: concrete system behaviour; needs careful explanation to avoid implying real execution infrastructure.
-- Technical movement and community: extensible publishing and participation; risks implying a community that does not yet exist.
+Multiple coding agents can generate separate services concurrently. Passing local tests does not establish agreement on API structures, error semantics, business rules or workflow sequencing.
 
-The selected combination uses editorial typography and architecture diagrams with a bounded interactive lesson. It reserves future publishing routes without creating empty community pages. Forest green expresses successful verification, rust expresses drift, and both states include text. Light and dark themes share semantic tokens. Reduced-motion settings are respected.
+Give each agent both a service contract to implement and a system workflow to participate in. Shared executable expectations provide a common target; independent verification provides feedback on whether implementations conform.
 
-## Assumptions and evidence
+[Integration-First & AI](https://integrationfirst.org/integration-first-and-ai/)
 
-The intended audience includes architects, experienced engineers, engineering leaders and teams using AI agents. The primary narrative is shared executable intent enabling independent implementation across architecture, development and operations. Operational verification uses deployment checks and runtime observations to inform changes to architectural intent; this website remains an educational resource, not a live operational monitoring tool. The site name is Integration-First Engineering.
+## The philosophy, in practice.
 
-The eight anonymised case studies are drawn from the supplied Specmatic_Detailed_Eight_Case_Studies.docx; they were not independently audited. The AI insurer engagement is ongoing. Reported customer outcomes and broader editorial implications are separated. These accounts do not establish adoption of Arazzo or the full Executable Architecture approach. No customer names, endorsements, signatories or adoption statistics are invented.
+Explore eight anonymised customer experiences, including:
 
-The illustrative OpenAPI 3.1.0 and Arazzo 1.0.1 JSON structures were reviewed against https://spec.openapis.org/oas/v3.1.0.html and https://spec.openapis.org/arazzo/v1.0.1.html. Arazzo operation references resolve to the included OpenAPI operation. The examples deliberately demonstrate one payment step, not a full checkout backend.
+- **Let agents build independently. Keep every service aligned.** Specification-first implementation and independent contract verification at an AI-native insurer.
+- **Define the flow. Before the disconnects cost you.** Shared expectations across an airline’s asynchronous data pipeline.
+- **Modernise the backend. Keep the tills ringing.** Stable contracts supporting incremental retail POS modernisation.
+- **Standardise the experience. Not the implementation.** A shared customer experience across independently implemented country backends.
 
-## Verification and limits
+[Explore all eight case studies](https://integrationfirst.org/in-practice/)
 
-Browser review covered desktop (1440px), tablet (834px) and mobile (390px), plus workflow execution, Payment contract failure, remediation and mock replacement. The five automated tests pass. No formal WCAG audit, Lighthouse performance score or production load test is claimed.
+## Build on what already works.
 
-All service, agent, verification and implementation states in the architecture demonstration are educational simulations. The model checks a boolean Payment field and workflow sequencing; it does not run OpenAPI or Arazzo tooling, Specmatic, real services or coding agents. Real deployments still require integration, end-to-end, security, performance and production validation.
+Integration-First complements API-First, BDD, Contract-Driven Development, DDD, evolutionary architecture, formal methods, observability, property-based testing, Spec-Driven Development, TDD and chaos engineering. Each contributes a different kind of understanding or evidence.
 
-Google Fonts are optional network requests with system fallbacks. No analytics, data collection or accounts are added. The GitHub Pages publication is public.
+The approach is standards-oriented, connecting interface descriptions, executable contracts and workflow verification with technologies such as OpenAPI, Arazzo, AsyncAPI, GraphQL, Protocol Buffers, gRPC and WSDL where appropriate.
 
-## Coding-agent content review
+[See how these practices connect](https://integrationfirst.org/why-integration-first/)
 
-The core narrative applies to engineers, independently operating AI coding agents and mixed teams. Homepage copy, principles, lifecycle, manifesto, adoption guidance, glossary and metadata make this explicit. The AI page describes a concrete multi-agent implementation and verification feedback loop. Case-study accounts retain the supplied facts; agent adoption is attributed only to the documented AI-native insurer engagement. Human accountability for shared intent and release decisions remains explicit.
+## Start thinking Integration-First.
 
-## Social sharing image
+Start with one business-critical cross-system workflow. Define the participating interfaces and shared expectations. Make them executable. Enable independent implementation, verify changes continuously and use the evidence to guide the next iteration.
 
-All pages include Open Graph and large-image Twitter card metadata. The committed `src/assets/social-preview-v1.png` is a 1200 × 630 PNG served at `/assets/social-preview-v1.png`. Its absolute URL is generated from `SITE_URL`, including any project path prefix. No image generation dependency is required in CI.
+You do not need to redesign your organisation or technology stack to begin.
 
-To regenerate the graphic on macOS, run `swift scripts/generate-social-image.swift`. The authoring utility uses native AppKit drawing and the site palette. Use a new versioned image filename when replacing a published graphic to help with image caches. Some sharing services separately cache the page metadata and require their preview inspector to refresh an existing URL.
+**[Get started](https://integrationfirst.org/get-started/)**
+
+---
+
+An initiative by [Specmatic](https://specmatic.io/).
+
+This repository contains the educational website and its browser-only architecture simulation. For local setup, content editing, testing and deployment, see the [contributor guide](CONTRIBUTING.md).

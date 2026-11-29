@@ -1,0 +1,92 @@
+# Contributing to Integration-First Engineering
+
+A ten-page, statically generated educational website with a browser-only architecture simulation. Node.js 20+; no application dependencies or backend required.
+
+## Develop and verify
+
+```sh
+npm run build
+npm run dev
+```
+
+Open http://127.0.0.1:4173. After changes, rebuild and refresh.
+
+```sh
+npm run check
+npm run lint
+npm test
+npm run build
+```
+
+`check` performs JavaScript syntax checks. `lint` checks whitespace. This JavaScript project does not require TypeScript checking. Tests cover workflow success, contract drift, declined payment semantics, all page links and specification reference consistency.
+
+## Edit content
+
+- `src/practices.mjs`: alphabetically listed complementary practices, contributions and connections to Integration-First.
+- `src/cases.mjs`: eight case-study narratives, reported outcomes and evidence notes.
+- `src/content.mjs`: manifesto, principles, lifecycle, comparisons, case studies, adoption steps and glossary.
+- `src/build.mjs`: page composition, educational prose, metadata, standards links and illustrative specifications.
+- `src/style.css`: design tokens, themes and responsive layouts.
+- `src/app.js`: interactive presentation and stage controls.
+- `src/simulation.mjs`: pure checkout model and Payment contract check.
+
+The generator writes `dist/`. Edit source files rather than generated pages. Each page has a meaningful directory URL, canonical and Open Graph metadata. Sitemap and robots.txt are generated alongside assets. Set `SITE_URL` if the production domain changes.
+
+## Architecture and deployment
+
+Static HTML generation uses reusable composition functions, shared content data and small browser ES modules. No framework hydration, runtime backend, credentials or application dependencies are required.
+
+### GitHub Pages
+
+Repository: https://github.com/specmatic/integration-first-engineering
+
+Live URL: https://integrationfirst.org/
+
+The `.github/workflows/pages.yml` workflow builds and tests pull requests. Pushes to `main` and manual runs also deploy `dist/` to GitHub Pages. In repository Settings → Pages, the publishing source must be GitHub Actions. The workflow uses GitHub's short-lived token; no repository secrets are required.
+
+The Pages configuration supplies the production URL to the build. `SITE_URL` controls canonical URLs, sitemap URLs and the path prefix for navigation, assets and downloads. The default is the GitHub project URL above. To build for a root custom domain:
+
+```sh
+SITE_URL=https://example.org npm run build
+SITE_URL=https://example.org npm test
+```
+
+Configure the custom domain and DNS in GitHub Pages settings. The deployment workflow reads that domain from the Pages configuration automatically. Keep local build, test and preview commands on the same `SITE_URL` value.
+
+`npm run dev` serves the project at http://127.0.0.1:4173/integration-first-engineering/ by default. It redirects `/` there. Generated `dist/` is ignored in Git; Actions rebuilds it from source. This repository does not include the original Sites hosting identity or credentials. The existing Sites deployment is maintained separately.
+
+## Design decisions
+
+Three directions were considered:
+
+- Editorial engineering manifesto: strong hierarchy and memorable ideas; less room for hands-on learning.
+- Interactive architectural lesson: concrete system behaviour; needs careful explanation to avoid implying real execution infrastructure.
+- Technical movement and community: extensible publishing and participation; risks implying a community that does not yet exist.
+
+The selected combination uses editorial typography and architecture diagrams with a bounded interactive lesson. It reserves future publishing routes without creating empty community pages. Forest green expresses successful verification, rust expresses drift, and both states include text. Light and dark themes share semantic tokens. Reduced-motion settings are respected.
+
+## Assumptions and evidence
+
+The intended audience includes architects, experienced engineers, engineering leaders and teams using AI agents. The primary narrative is shared executable intent enabling independent implementation across architecture, development and operations. Operational verification uses deployment checks and runtime observations to inform changes to architectural intent; this website remains an educational resource, not a live operational monitoring tool. The site name is Integration-First Engineering.
+
+The eight anonymised case studies are drawn from the supplied Specmatic_Detailed_Eight_Case_Studies.docx; they were not independently audited. The AI insurer engagement is ongoing. Reported customer outcomes and broader editorial implications are separated. These accounts do not establish adoption of Arazzo or the full Executable Architecture approach. No customer names, endorsements, signatories or adoption statistics are invented.
+
+The illustrative OpenAPI 3.1.0 and Arazzo 1.0.1 JSON structures were reviewed against https://spec.openapis.org/oas/v3.1.0.html and https://spec.openapis.org/arazzo/v1.0.1.html. Arazzo operation references resolve to the included OpenAPI operation. The examples deliberately demonstrate one payment step, not a full checkout backend.
+
+## Verification and limits
+
+Browser review covered desktop (1440px), tablet (834px) and mobile (390px), plus workflow execution, Payment contract failure, remediation and mock replacement. The seven automated tests cover workflow behaviour, links, metadata and the social sharing image. No formal WCAG audit, Lighthouse performance score or production load test is claimed.
+
+All service, agent, verification and implementation states in the architecture demonstration are educational simulations. The model checks a boolean Payment field and workflow sequencing; it does not run OpenAPI or Arazzo tooling, Specmatic, real services or coding agents. Real deployments still require integration, end-to-end, security, performance and production validation.
+
+Google Fonts are optional network requests with system fallbacks. No analytics, data collection or accounts are added. The GitHub Pages publication is public.
+
+## Coding-agent content review
+
+The core narrative applies to engineers, independently operating AI coding agents and mixed teams. Homepage copy, principles, lifecycle, manifesto, adoption guidance, glossary and metadata make this explicit. The AI page describes a concrete multi-agent implementation and verification feedback loop. Case-study accounts retain the supplied facts; agent adoption is attributed only to the documented AI-native insurer engagement. Human accountability for shared intent and release decisions remains explicit.
+
+## Social sharing image
+
+All pages include Open Graph and large-image Twitter card metadata. The committed `src/assets/social-preview-v1.png` is a 1200 × 630 PNG served at `/assets/social-preview-v1.png`. Its absolute URL is generated from `SITE_URL`, including any project path prefix. No image generation dependency is required in CI.
+
+To regenerate the graphic on macOS, run `swift scripts/generate-social-image.swift`. The authoring utility uses native AppKit drawing and the site palette. Use a new versioned image filename when replacing a published graphic to help with image caches. Some sharing services separately cache the page metadata and require their preview inspector to refresh an existing URL.
