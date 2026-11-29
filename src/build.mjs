@@ -1,7 +1,7 @@
 import {mkdir,writeFile,copyFile,readFile} from 'node:fs/promises';
 import {practices} from './practices.mjs';
 import {beliefs,values,principles,lifecycle,comparison,adoption,cases,glossary} from './content.mjs';
-const siteUrl = new URL(process.env.SITE_URL || 'https://specmatic.github.io/integration-first-engineering/');
+const siteUrl = new URL(process.env.SITE_URL || 'https://integrationfirst.org/');
 if (!['https:', 'http:'].includes(siteUrl.protocol) || siteUrl.search || siteUrl.hash) throw new Error('SITE_URL must be an HTTP(S) URL without query or fragment');
 const basePath = siteUrl.pathname.replace(/\/$/, '');
 const origin = siteUrl.origin + basePath;

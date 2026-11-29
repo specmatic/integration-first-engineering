@@ -44,7 +44,7 @@ Live URL: https://integrationfirst.org/
 
 The `.github/workflows/pages.yml` workflow builds and tests pull requests. Pushes to `main` and manual runs also deploy `dist/` to GitHub Pages. In repository Settings → Pages, the publishing source must be GitHub Actions. The workflow uses GitHub's short-lived token; no repository secrets are required.
 
-The Pages configuration supplies the production URL to the build. `SITE_URL` controls canonical URLs, sitemap URLs and the path prefix for navigation, assets and downloads. The default is the GitHub project URL above. To build for a root custom domain:
+The Pages configuration supplies the production URL to the build. `SITE_URL` controls canonical URLs, sitemap URLs and the path prefix for navigation, assets and downloads. The default is `https://integrationfirst.org/`. To build for a root custom domain:
 
 ```sh
 SITE_URL=https://example.org npm run build
@@ -53,7 +53,7 @@ SITE_URL=https://example.org npm test
 
 Configure the custom domain and DNS in GitHub Pages settings. The deployment workflow reads that domain from the Pages configuration automatically. Keep local build, test and preview commands on the same `SITE_URL` value.
 
-`npm run dev` serves the project at http://127.0.0.1:4173/integration-first-engineering/ by default. It redirects `/` there. Generated `dist/` is ignored in Git; Actions rebuilds it from source. This repository does not include the original Sites hosting identity or credentials. The existing Sites deployment is maintained separately.
+`npm run dev` serves the project at http://127.0.0.1:4173/ by default. Generated `dist/` is ignored in Git; Actions rebuilds it from source. This repository does not include the original Sites hosting identity or credentials. The existing Sites deployment is maintained separately.
 
 ## Design decisions
 
