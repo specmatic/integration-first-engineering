@@ -6,7 +6,7 @@ Define how your systems should work together. Give engineers and AI coding agent
 
 **[Explore Integration-First Engineering](https://integrationfirst.org/) · [Read the manifesto](https://integrationfirst.org/manifesto/) · [Try the interactive architecture simulation](https://integrationfirst.org/how-it-works/#architecture-demo)**
 
-![Integration-First Engineering: execute your integrations before you implement them.](src/assets/social-preview-v1.png)
+![Integration-First Engineering: execute your integrations before you implement them.](src/assets/social-preview-v2.png)
 
 ## Individually correct does not mean collectively compatible.
 

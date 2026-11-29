@@ -1,0 +1,10 @@
+import sharp from 'sharp';
+import {writeFile} from 'node:fs/promises';
+import {architectureSvg,diagramThemes} from '../src/architecture.mjs';
+let diagram=architectureSvg({theme:'dark'});
+for(const [key,value] of Object.entries(diagramThemes.dark))diagram=diagram.replaceAll(`var(--diagram-${key})`,value);
+diagram=diagram.replace('<svg xmlns=', '<svg x="570" y="120" width="600" height="408" xmlns=');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#12251d"/><g font-family="Arial,sans-serif"><text x="52" y="78" font-size="34" fill="#f2f6ef" font-weight="600">integrationfirst</text><text x="54" y="105" font-size="12" letter-spacing="4" fill="#b5c6b7">ENGINEERING</text><text x="52" y="238" font-size="58" fill="#f2f6ef" font-weight="600">Execute your</text><text x="52" y="306" font-size="58" fill="#f2f6ef" font-weight="600">integrations.</text><text x="54" y="365" font-size="37" fill="#add5a6">Before you implement.</text><text x="54" y="428" font-size="21" fill="#b5c6b7">Shared executable intent for engineers</text><text x="54" y="460" font-size="21" fill="#b5c6b7">and AI coding agents.</text></g>${diagram}<path d="M52 550H1148" stroke="#3a5142"/><text x="52" y="592" font-family="Arial,sans-serif" font-size="18" fill="#b5c6b7">Build independently. Integrate confidently. Govern continuously.</text><text x="1148" y="592" text-anchor="end" font-family="Arial,sans-serif" font-size="18" fill="#add5a6">integrationfirst.org</text></svg>`;
+await writeFile('src/assets/social-preview-v2.svg',svg);
+await sharp(Buffer.from(svg)).png().toFile('src/assets/social-preview-v2.png');
+console.log('Generated social-preview-v2.png from the shared architecture SVG.');
