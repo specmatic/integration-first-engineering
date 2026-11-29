@@ -1,0 +1,1 @@
+{"name":"integration-first-engineering","private":true,"type":"module","scripts":{"build":"node src/build.mjs","dev":"node src/serve.mjs","test":"node --test","check":"node --check src/build.mjs && node --check src/app.js","lint":"node src/lint.mjs"}}

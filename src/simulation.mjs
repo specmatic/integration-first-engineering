@@ -1,0 +1,3 @@
+// Educational model only: no network calls or production verification.
+export function verifyPayment(response){return typeof response.authorised==='boolean'?{pass:true}:{pass:false,error:'Payment.authorised: expected boolean, received '+typeof response.authorised};}
+export function executeCheckout(payment){const results=[];for(const action of ['Create an order','Reserve inventory','Authorise payment','Confirm the order','Schedule shipping']){if(action==='Authorise payment'){const check=verifyPayment(payment);if(!check.pass){results.push({action,pass:false,error:check.error});break;}if(!payment.authorised){results.push({action,pass:false,error:'Payment declined; order remains unconfirmed'});break;}}results.push({action,pass:true});}return results;}
