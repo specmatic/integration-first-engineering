@@ -84,3 +84,9 @@ Google Fonts are optional network requests with system fallbacks. No analytics, 
 ## Coding-agent content review
 
 The core narrative applies to engineers, independently operating AI coding agents and mixed teams. Homepage copy, principles, lifecycle, manifesto, adoption guidance, glossary and metadata make this explicit. The AI page describes a concrete multi-agent implementation and verification feedback loop. Case-study accounts retain the supplied facts; agent adoption is attributed only to the documented AI-native insurer engagement. Human accountability for shared intent and release decisions remains explicit.
+
+## Social sharing image
+
+All pages include Open Graph and large-image Twitter card metadata. The committed `src/assets/social-preview-v1.png` is a 1200 × 630 PNG served at `/assets/social-preview-v1.png`. Its absolute URL is generated from `SITE_URL`, including any project path prefix. No image generation dependency is required in CI.
+
+To regenerate the graphic on macOS, run `swift scripts/generate-social-image.swift`. The authoring utility uses native AppKit drawing and the site palette. Use a new versioned image filename when replacing a published graphic to help with image caches. Some sharing services separately cache the page metadata and require their preview inspector to refresh an existing URL.
