@@ -45,7 +45,7 @@ Executing against mocks validates specified interactions and assumptions. Real i
 
 Multiple coding agents can generate separate services concurrently. Passing local tests does not establish agreement on API structures, error semantics, business rules or workflow sequencing.
 
-Give each agent both a service contract to implement and a system workflow to participate in. Shared executable expectations provide a common target; independent verification provides feedback on whether implementations conform.
+Give each agent both a service contract to implement and a system workflow to participate in. Shared executable contracts and workflows provide a common target; independent verification provides feedback on whether implementations conform.
 
 [Integration-First & AI](https://integrationfirst.org/integration-first-and-ai/)
 
