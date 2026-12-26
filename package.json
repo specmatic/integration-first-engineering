@@ -6,7 +6,7 @@
     "build": "node src/build.mjs",
     "dev": "node src/serve.mjs",
     "test": "node --test",
-    "check": "node --check src/build.mjs && node --check src/app.js",
+    "check": "node --check src/build.mjs && node --check src/app.js && node --check src/pilot.mjs && node --check examples/pilot/payment-service.mjs && node --check examples/pilot/verify-payment.mjs",
     "lint": "node src/lint.mjs",
     "generate:social": "node scripts/generate-social-image.mjs"
   },

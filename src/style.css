@@ -24,3 +24,18 @@
 .section-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.5rem;margin:1.5rem 0}.section-actions .text-link,.section-actions .section-cta{margin:0}
 
 .principles+.section-cta{margin-top:2rem}
+
+/* Editorial learning journey and worked pilot. */
+:root{--bg:#f8faf8;--ink:#152e28;--muted:#52665d;--pale:#e9f1eb}
+body.dark{--bg:#101f1b;--paper:#172c24;--ink:#edf4ef;--muted:#b1c4b8;--pale:#203a2e}
+.hero{padding-top:64px}.hero-layout{padding-top:36px;padding-bottom:68px;gap:48px}.hero-sub{max-width:600px;font-size:18px;line-height:1.75}
+.eyebrow{font-size:.875rem;letter-spacing:.09em}.brand small{font-size:.625rem}.section{padding:92px 0}.section>h2{max-width:1000px}.argument-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}.argument-grid>.lead{font-size:clamp(24px,2.4vw,34px);line-height:1.45;max-width:560px}.argument-grid p{max-width:600px}.architecture-section{position:relative;background:var(--pale);padding:64px;margin-top:48px;border:1px solid var(--line)}
+.lesson-map{background:var(--paper);border:1px solid var(--line);padding:32px}.lesson-map dl{margin:24px 0}.lesson-map dt{font-weight:600;color:var(--green);border-top:1px solid var(--line);padding-top:14px}.lesson-map dd{margin:3px 0 18px;color:var(--muted)}.tiny{font-size:.875rem!important}.principles article{background:var(--paper);padding:28px;border-top:3px solid var(--green)}.principles p{font-size:1rem}.principles strong{font-size:1rem}.small-cross{font-size:30px}.pilot-deliverables{border-left:3px solid var(--green);padding:24px 32px;background:var(--pale)}.pilot-deliverables li,.review-record li{margin:10px 0;color:var(--muted)}.footer-links a{text-decoration:underline;font-size:.875rem}.footer-bottom{font-size:.875rem}
+.pilot-guide{margin:40px 0 72px;border:1px solid var(--line);background:var(--paper)}.pilot-heading{padding:32px;background:var(--pale)}.pilot-heading h3{font-size:32px;margin:16px 0}.pilot-heading p{margin-bottom:0}.pilot-nav{display:flex;gap:24px;flex-wrap:wrap;padding:20px 32px;border-bottom:1px solid var(--line)}.pilot-nav a{font-weight:600;font-size:.875rem}.pilot-guide article{padding:36px 32px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.pilot-guide article:last-child{border:0}.pilot-guide pre{max-height:none;font-size:.875rem;white-space:pre-wrap;overflow-wrap:anywhere}.pilot-guide code{font-family:var(--mono);font-size:.875em}.pilot-guide pre code{font-size:inherit}.review-record{padding:24px;background:var(--pale);max-width:800px}.review-record h4{margin:0 0 16px}.review-record ul{margin-bottom:0;padding-left:22px}
+@media(max-width:760px){.hero{padding-top:36px}.hero-layout{padding-bottom:40px;gap:32px}.hero-sub{font-size:1rem}.eyebrow{font-size:.8125rem}.section{padding:56px 0}.argument-grid{grid-template-columns:1fr;gap:20px}.architecture-section{padding:28px 22px}.lesson-map{padding:24px}.principles article{padding:24px}.pilot-heading,.pilot-guide article{padding:24px 20px}.pilot-nav{padding:18px 20px;gap:16px}.pilot-heading h3{font-size:26px}.manifesto-callout{margin-top:32px}.hero h1 em{white-space:normal}.hero h1{font-size:clamp(40px,10vw,57px)}header nav a{font-size:.875rem}}
+
+.pilot-guide .actions{margin-bottom:20px}.pilot-extension{max-width:none;padding:28px 32px;border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:760px){.pilot-extension{padding:24px 20px}}
+
+.section.manifesto-callout{padding:60px}
+@media(max-width:760px){.section.manifesto-callout{padding:30px 22px}}

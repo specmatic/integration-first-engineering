@@ -30,7 +30,8 @@ Integration-First is an architectural mindset spanning design, development and o
 ## Content structure and evidence
 
 - Give major blocks one canonical detailed page. The homepage introduces the argument with summaries, previews and contextual links rather than repeating full sections.
-- The full simulation, examples and standards belong on Executable Architecture; comparison and complementary practices on Why Integration-First; lifecycle and operations on How It Works; ownership and governance on Principles; agent guidance on Integration-First & AI.
+- Homepage section order after the hero and principles band: Integration gap, Mindset shift, Executable Architecture, Principles, In practice, Complementary practices, First pilot, Manifesto. Preserve the approved green background on the Executable Architecture section.
+- The full simulation, specification examples and standards belong on Executable Architecture; the worked Payment pilot belongs on Get Started; comparison and complementary practices on Why Integration-First; lifecycle and operations on How It Works; ownership and governance on Principles; agent guidance on Integration-First & AI.
 - Full principle explanations intentionally appear on both the homepage and Principles page. The homepage principles band links to its cards via `#execute-intent`, `#build-autonomously` and `#govern-continuously`.
 - Keep stable URLs and fragment targets, including README links. Practices are alphabetical, without implied sequence or dependency. The comparison preview must draw its rows from the shared comparison data.
 - Keep case-specific homepage outcomes and CTA labels alongside each story in `src/cases.mjs`, not conditional prose in the renderer.
@@ -44,6 +45,8 @@ Integration-First is an architectural mindset spanning design, development and o
 
 This is a statically generated site, not a client-side routed SPA. There is no application backend. Edit source, not generated `dist/` output.
 
+- Consult `GLOSSARY.md` when changing domain terminology and keep its shared headwords and definitions aligned with the public glossary in `src/content.mjs`. The canonical workflow term is “Executable workflow”. Read `docs/adr/0001-tool-independent-philosophy.md` when changing vendor positioning.
+- `src/pilot.mjs` renders the Get Started pilot; `examples/pilot/` holds its downloadable reference service and verifier; `tests/pilot.test.mjs` checks the downloaded verifier against HTTP responses. Keep the main four-step walkthrough on port 8080 and the independent-provider exercise optional on port 8081.
 - `src/build.mjs` composes pages; `src/content.mjs`, `src/cases.mjs` and `src/practices.mjs` hold shared content.
 - Subpages currently use `section(...)`, which emits an `<h2>`. The generator converts the first `<h2>` into the page `<h1>`. Do not add a manual `<h1>` without updating that mechanism; retain exactly one main heading per page.
 - Downloadable JSON is extracted from the first two `<pre>` blocks on the generated Executable Architecture page. Do not move `example()` or insert earlier `<pre>` blocks without updating extraction and validating both downloads.
@@ -56,7 +59,7 @@ This is a statically generated site, not a client-side routed SPA. There is no a
 ## Design and validation
 
 - Preserve existing layout patterns, light/dark themes, spacing, mobile wrapping, contrast and keyboard operation. Scope header navigation CSS to `header nav` to avoid affecting the principles navigation.
-- Filled primary buttons are for the hero's main action, simulation and Get Started. Section deep-dives and manifesto use secondary buttons; case-story links use contextual text links. Links must look interactive without hover and retain visible focus.
+- Filled primary buttons are for the hero's main action, simulation and the homepage’s first-pilot CTA to Get Started. The Get Started page’s Specmatic link is a contextual text link. Section deep-dives and manifesto use secondary buttons; case-story links use contextual text links. Links must look interactive without hover and retain visible focus.
 - For layout changes, inspect affected pages at desktop and mobile widths in both themes. Automated source checks do not establish visual correctness.
 - After relevant changes, run the following in order (install dependencies with `npm ci` if absent):
 
@@ -69,5 +72,5 @@ git diff --check
 ```
 
 - Build before tests because they inspect generated output. Check fragment destinations when reorganising content. Use focused new tests for behavioural changes rather than tests that mirror editorial copy.
-- `check` syntax-checks only `src/build.mjs` and `src/app.js`. `lint` checks whitespace only in `app.js`, `build.mjs`, `content.mjs` and `style.css`. Neither is a comprehensive analyser.
+- `check` syntax-checks `src/build.mjs`, `src/app.js`, `src/pilot.mjs` and both scripts in `examples/pilot/`. `lint` checks whitespace in those files plus `src/content.mjs` and `src/style.css`. Neither is a comprehensive analyser.
 - CI currently runs build, check and test, but not lint. Do not claim checks ran or coverage exists without evidence.

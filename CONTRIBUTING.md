@@ -22,7 +22,7 @@ npm test
 git diff --check
 ```
 
-Build before testing because tests read generated `dist/` files. `check` syntax-checks `src/build.mjs` and `src/app.js`. `lint` checks whitespace in `src/app.js`, `src/build.mjs`, `src/content.mjs` and `src/style.css`. CI runs build, check and test, but not lint. This JavaScript project does not require TypeScript checking. Tests cover workflow success, contract drift, declined payment semantics, all page links and specification reference consistency.
+Build before testing because tests read generated `dist/` files. `check` syntax-checks `src/build.mjs`, `src/app.js`, `src/pilot.mjs` and both scripts in `examples/pilot/`. `lint` checks whitespace in those files plus `src/content.mjs` and `src/style.css`. CI runs build, check and test, but not lint. This JavaScript project does not require TypeScript checking. Tests cover workflow success, contract drift, declined payment semantics, all page links and specification reference consistency.
 
 ## Edit content
 
@@ -33,6 +33,11 @@ Build before testing because tests read generated `dist/` files. `check` syntax-
 - `src/style.css`: design tokens, themes and responsive layouts.
 - `src/app.js`: interactive presentation and stage controls.
 - `src/simulation.mjs`: pure checkout model and Payment contract check.
+- `src/pilot.mjs`: four-step Payment exercise and optional independent-provider handoff.
+- `examples/pilot/`: downloadable reference service and response verifier.
+- `tests/pilot.test.mjs`: HTTP checks for the downloaded verifier.
+- `GLOSSARY.md`: domain vocabulary shared with the public glossary.
+- `docs/adr/0001-tool-independent-philosophy.md`: philosophy and vendor-positioning decision.
 
 The generator writes `dist/`. Edit source files rather than generated pages. Each page has a meaningful directory URL, canonical and Open Graph metadata. Sitemap and robots.txt are generated alongside assets. Set `SITE_URL` if the production domain changes.
 
@@ -79,7 +84,7 @@ The illustrative OpenAPI 3.1.0 and Arazzo 1.0.1 JSON structures were reviewed ag
 
 ## Verification and limits
 
-Browser review covered desktop (1440px), tablet (834px) and mobile (390px), plus workflow execution, Payment contract failure, remediation and mock replacement. The seven automated tests cover workflow behaviour, links, metadata and the social sharing image. No formal WCAG audit, Lighthouse performance score or production load test is claimed.
+Browser review covered desktop (1440px), tablet (834px) and mobile (390px), plus workflow execution, Payment contract failure, remediation and mock replacement. The automated tests cover workflow behaviour, links, metadata, the social sharing image and the downloadable Payment pilot’s response and authorisation checks. No formal WCAG audit, Lighthouse performance score or production load test is claimed.
 
 All service, agent, verification and implementation states in the architecture demonstration are educational simulations. The model checks a boolean Payment field and workflow sequencing; it does not run OpenAPI or Arazzo tooling, Specmatic, real services or coding agents. Real deployments still require integration, end-to-end, security, performance and production validation.
 
@@ -98,3 +103,13 @@ The inline homepage illustration follows the site's light/dark switch. The build
 All pages use the versioned `src/assets/social-preview-v2.png` for Open Graph and Twitter cards. This 1200 × 630 PNG is generated from the same SVG diagram for sharing-service compatibility; PNG thumbnails cannot react to a viewer's theme.
 
 Run `npm ci` before development. After editing the illustration, run `npm run generate:social` to regenerate the committed social SVG and PNG, then `npm run build` and `npm test`. The generator uses Sharp as a development dependency and runs on macOS or Linux. Older preview assets are retained for existing cached links. Some platforms require their sharing inspector to refresh cached page metadata.
+
+## Worked Payment pilot
+
+The homepage follows the approved content selection: integration gap, mindset shift, Executable Architecture, principles, case evidence, complementary practices, first pilot and manifesto. The Executable Architecture section retains the local design’s green background. The agreed audience priority is an experienced engineer or architect; the primary reader outcome is being able to explain the philosophy and try one integration. The public philosophy remains tool-independent, with transparent Specmatic attribution. See `GLOSSARY.md` and `docs/adr/0001-tool-independent-philosophy.md` for the resolved language and positioning boundary.
+
+`src/pilot.mjs` renders the Get Started exercise. `examples/pilot/payment-service.mjs` and `verify-payment.mjs` are copied into generated downloads. The local check covers selected response properties and the authorisation decision. It neither parses OpenAPI nor executes Arazzo. Keep this scope explicit when extending the lesson. The conceptual homepage diagram uses multiple protocols, while this pilot selects an HTTP Payment interface.
+
+Verification of this iteration included the aligned and intentional string-response failures with Node, and Specmatic Open Source v2.53.0 using the locally available official Docker image. Docker could not mount the Documents directory, so the same generated contract was copied to `/private/tmp` for the tool run. Both the successful and failing contract checks behaved as expected. Arazzo Enterprise execution was not run. This does not verify the complete checkout or production readiness.
+
+Browser inspection covered the homepage and Get Started at desktop (1440px) and mobile (390px) widths in light and dark themes. The preview returned HTTP 200. The reference scripts were exercised on Node.js 26.7.0; the supported contributor runtime remains Node.js 24 as configured in CI.
