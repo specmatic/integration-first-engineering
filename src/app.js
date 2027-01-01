@@ -1,15 +1,65 @@
-import {verifyPayment, executeCheckout} from './simulation.mjs';
+import {interfaces,executePlaceOrder} from './simulation.mjs';
 const stages=[
-['1. Define the integration intent','No service code exists yet. OpenAPI specs define each boundary, and an Arazzo workflow captures the intended sequence.'],
-['2. Run your business flow against mocks','Contract-backed, intelligent mocks stand in for all the services, so you can exercise the end-to-end flow before anyone writes an implementation.'],
-['3. Build all the services autonomously, in parallel','Each service is built against the shared specs, in parallel, without waiting on other implementations.'],
-['4. Catch contract drift before merge','Payment returns authorised as a string instead of a boolean. Contract verification reports the mismatch to the author during local or CI verification, before full-system integration.'],
-['5. Replace mocks and re-verify','Progressively replace mocks with real implementations one by one, re-running the auto-generated workflow tests to check the specified interactions continue to work.']
+  ['1. Describe the business scenarios','PlaceOrder connects location lookup, product selection, asynchronous order creation, inventory reservation and dispatch. Contracts define the interfaces; the workflow describes the normal order scenario and the no-products scenario, including their expected business outcomes.'],
+  ['2. Make the proposed system runnable','Start all five contract-backed mocks from the workflow’s referenced interfaces. No service implementation exists. In the source project, Specmatic starts the mocks with one command.'],
+  ['3. Execute the specified collaboration','Follow values across gRPC, GraphQL, Kafka and REST. Match the asynchronous reply by request ID, carry its order ID downstream, and check the dispatch outcome.'],
+  ['4. Exercise a different business path','When the product query returns an empty list, end successfully. No order request, inventory reservation or dispatch should follow. This branch is part of the architecture.'],
+  ['5. Implement against the executable design','Teams build their services independently against the agreed contracts. Here, service implementations replace all five mocks. Rerun the same PlaceOrder scenario to see whether the implementations still produce the expected outcome.']
 ];
-let stage=1,repaired=false,replaced=0,runToken=0;
+let stage=2,runToken=0;
 const demo=document.querySelector('.demo');
-function render(){if(!demo)return;runToken++;const [title,description]=stages[stage];document.querySelector('#stage-title').textContent=title;document.querySelector('#stage-description').textContent=description;document.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stage===stage)));document.querySelectorAll('[data-service]').forEach((s,i)=>{s.classList.toggle('failed',stage===3&&i===2&&!repaired);s.querySelector('.service-state').textContent=stage===0?'NOT IMPLEMENTED':stage===1?'MOCK':stage===2?['ENGINEER A','AI AGENT B','ENGINEER C','AI AGENT D'][i]:stage===3?(i===2?(repaired?'CONTRACT PASS':'CONTRACT FAIL'):'CONTRACT PASS'):i<replaced?'IMPLEMENTATION':'MOCK';});const run=document.querySelector('#run-workflow');run.disabled=stage===0;run.textContent=stage===0?'Intent defined':stage===3?'Verify payment contract':'Run workflow';document.querySelector('#remediate').hidden=stage!==3||repaired;document.querySelector('#replace').hidden=stage!==4||replaced===4;document.querySelector('#workflow-log').replaceChildren();document.querySelector('#verification').textContent=stage===0?'4 interfaces defined · workflow specified':stage===3&&!repaired?'FAIL · Payment.authorised: expected boolean, received string':stage===4?`${replaced}/4 implementations · contract checks pass · workflow not yet run`:'Ready to verify specified expectations';}
-if(demo){document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{stage=+b.dataset.stage;repaired=false;replaced=0;render();}));document.querySelector('#remediate').addEventListener('click',()=>{repaired=true;render();document.querySelector('#verification').textContent='PASS · Payment.authorised restored to boolean · re-run verification';});document.querySelector('#replace').addEventListener('click',()=>{replaced=Math.min(4,replaced+1);render();});document.querySelector('#run-workflow').addEventListener('click',async()=>{const token=++runToken;const log=document.querySelector('#workflow-log');log.replaceChildren();const run=document.querySelector('#run-workflow');run.disabled=true;const results=executeCheckout({authorised:true});const actions=stage===3?['Verify Payment.authorised type']:results.map(r=>r.action);for(let i=0;i<actions.length;i++){await new Promise(r=>setTimeout(r,180));if(token!==runToken)return;const li=document.createElement('li');const payment={authorised:stage===3&&!repaired?'true':true};const failed=!verifyPayment(payment).pass;li.textContent=`${failed?'✕':'✓'} ${actions[i]}${failed?' — expected boolean; received "true"':' — PASS'}`;li.classList.toggle('failed',failed);log.append(li);}document.querySelector('#verification').textContent=stage===3&&!repaired?'Contract verification failed · incompatible payment blocked before integration':stage===3?'Payment contract verification passed':`5/5 workflow steps passed · 4/4 contract checks passed${stage===4?` · ${replaced} simulated implementations`:''}`;run.disabled=false;});render();}
+const usesImplementations=()=>stage===4;
+function render(){
+  if(!demo)return;
+  runToken++;
+  const [title,description]=stages[stage];
+  document.querySelector('#stage-title').textContent=title;
+  document.querySelector('#stage-description').textContent=description;
+  document.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stage===stage)));
+  document.querySelectorAll('[data-service]').forEach(service=>{
+    service.classList.remove('active','failed');
+    service.classList.toggle('implemented',usesImplementations());
+    service.querySelector('.service-state').textContent=stage===0?'CONTRACT DEFINED':usesImplementations()?'IMPLEMENTATION':'MOCK';
+  });
+  const run=document.querySelector('#run-workflow');
+  run.disabled=false;
+  run.textContent=stage===0?'Explore the mocks':stage===1?'Explore execution':stage===3?'Run no-products path':usesImplementations()?'Rerun with implementations':'Run PlaceOrder';
+  document.querySelector('#workflow-log').replaceChildren();
+  document.querySelector('#verification').textContent=stage===0?'5 interface contracts · 1 business workflow':stage===1?'All interfaces mocked · no implementations':usesImplementations()?'All five mocks replaced · simulated implementations ready':'Ready to exercise the specified path';
+}
+function addTrace(step){
+  const li=document.createElement('li');
+  li.classList.toggle('failed',!step.pass);
+  const title=document.createElement('strong');title.textContent=`${step.pass?'✓':'✕'} ${step.action}`;
+  const protocol=document.createElement('span');protocol.className='trace-protocol';protocol.textContent=interfaces[step.service][1]+(usesImplementations()?' · Simulated implementation':' · Mock');
+  const request=document.createElement('code');request.textContent='Input: '+JSON.stringify(step.request);
+  const response=document.createElement('code');response.textContent='Output: '+JSON.stringify(step.response);
+  li.append(title,protocol,request,response);
+  document.querySelector('#workflow-log').append(li);
+}
+if(demo){
+  document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{stage=+b.dataset.stage;render();}));
+  document.querySelector('#run-workflow').addEventListener('click',async()=>{
+    if(stage<2){stage++;render();return;}
+    const token=++runToken;
+    const run=document.querySelector('#run-workflow');run.disabled=true;
+    document.querySelector('#workflow-log').replaceChildren();
+    const result=executePlaceOrder({emptyProducts:stage===3});
+    for(const step of result.steps){
+      await new Promise(resolve=>setTimeout(resolve,220));
+      if(token!==runToken)return;
+      document.querySelectorAll('[data-service]').forEach(s=>s.classList.toggle('active',+s.dataset.service===step.service));
+      addTrace(step);
+    }
+    document.querySelectorAll('[data-service]').forEach(s=>s.classList.remove('active'));
+    document.querySelector('#verification').textContent=result.endedEarly?'SUCCESS · No products: end after queryProducts. Order creation, inventory reservation and dispatch skipped.':'SUCCESS · Matching order reply received; inventory call returned 200; dispatch returned OUT_FOR_DELIVERY.';
+    if(usesImplementations()){
+      document.querySelector('#verification').append(' Same expected outcome with five simulated implementations.');
+    }
+    run.disabled=false;
+  });
+  render();
+}
 const theme=document.querySelector('#theme');try{if(localStorage.getItem('if-theme')==='dark')document.body.classList.add('dark');}catch{}theme?.addEventListener('click',()=>{document.body.classList.toggle('dark');try{localStorage.setItem('if-theme',document.body.classList.contains('dark')?'dark':'light');}catch{}});
 document.querySelector('#share-manifesto')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);document.querySelector('#share-result').textContent=' Link copied.';}catch{document.querySelector('#share-result').textContent=' Copy this page’s address from your browser to share.';}});
 function revealLinkedCase(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const target=document.getElementById(id);if(target?.classList.contains('case-story')){const detail=target.querySelector('details');if(detail)detail.open=true;}}

@@ -22,7 +22,7 @@ npm test
 git diff --check
 ```
 
-Build before testing because tests read generated `dist/` files. `check` syntax-checks `src/build.mjs`, `src/app.js`, `src/pilot.mjs` and both scripts in `examples/pilot/`. `lint` checks whitespace in those files plus `src/content.mjs` and `src/style.css`. CI runs build, check and test, but not lint. This JavaScript project does not require TypeScript checking. Tests cover workflow success, contract drift, declined payment semantics, all page links and specification reference consistency.
+Build before testing because tests read generated `dist/` files. `check` syntax-checks `src/build.mjs`, `src/app.js`, `src/pilot.mjs` and both scripts in `examples/pilot/`. `lint` checks whitespace in those files plus `src/content.mjs` and `src/style.css`. CI runs build, check and test, but not lint. This JavaScript project does not require TypeScript checking. Tests cover PlaceOrder data bindings, correlation and business outcomes, early termination, the legacy Payment downloads, page links and specification reference consistency.
 
 ## Edit content
 
@@ -32,9 +32,10 @@ Build before testing because tests read generated `dist/` files. `check` syntax-
 - `src/build.mjs`: page composition, educational prose, metadata, standards links and illustrative specifications.
 - `src/style.css`: design tokens, themes and responsive layouts.
 - `src/app.js`: interactive presentation and stage controls.
-- `src/simulation.mjs`: pure checkout model and Payment contract check.
-- `src/pilot.mjs`: four-step Payment exercise and optional independent-provider handoff.
+- `src/simulation.mjs`: illustrative PlaceOrder model with cross-step bindings, Kafka correlation, dispatch outcome and no-products branch.
+- `src/pilot.mjs`: four-step PlaceOrder guide using the reference project Docker commands.
 - `examples/pilot/`: downloadable reference service and response verifier.
+- `examples/placeorder/`: workflow, scenario inputs and five interface contracts copied from the executable-architecture reference project. The build displays and copies these files directly; preserve their relative references.
 - `tests/pilot.test.mjs`: HTTP checks for the downloaded verifier.
 - `GLOSSARY.md`: domain vocabulary shared with the public glossary.
 - `docs/adr/0001-tool-independent-philosophy.md`: philosophy and vendor-positioning decision.
@@ -80,13 +81,13 @@ The intended audience includes architects, experienced engineers, engineering le
 
 The eight anonymised case studies are drawn from the supplied Specmatic_Detailed_Eight_Case_Studies.docx; they were not independently audited. The Fin-Tech company’s coding-agent engagement is ongoing. Reported customer outcomes and broader editorial implications are separated. These accounts do not establish adoption of Arazzo or the full Executable Architecture approach. No customer names, endorsements, signatories or adoption statistics are invented.
 
-The illustrative OpenAPI 3.1.0 and Arazzo 1.0.1 JSON structures were reviewed against https://spec.openapis.org/oas/v3.1.0.html and https://spec.openapis.org/arazzo/v1.0.1.html. Arazzo operation references resolve to the included OpenAPI operation. The examples deliberately demonstrate one payment step, not a full checkout backend.
+The legacy OpenAPI 3.1.0 and Arazzo 1.0.1 Payment downloads were reviewed against https://spec.openapis.org/oas/v3.1.0.html and https://spec.openapis.org/arazzo/v1.0.1.html. Arazzo operation references resolve to the included OpenAPI operation. These historical downloads remain for existing links. The current learning journey uses PlaceOrder throughout.
 
 ## Verification and limits
 
 Browser review covered desktop (1440px), tablet (834px) and mobile (390px), plus workflow execution, Payment contract failure, remediation and mock replacement. The automated tests cover workflow behaviour, links, metadata, the social sharing image and the downloadable Payment pilot’s response and authorisation checks. No formal WCAG audit, Lighthouse performance score or production load test is claimed.
 
-All service, agent, verification and implementation states in the architecture demonstration are educational simulations. The model checks a boolean Payment field and workflow sequencing; it does not run OpenAPI or Arazzo tooling, Specmatic, real services or coding agents. Real deployments still require integration, end-to-end, security, performance and production validation.
+All service, verification and implementation states in the architecture demonstration are educational simulations. The reference project passes values between workflow steps but does not coordinate data and state across mocks. The intended capability is coordinated scenario data and state for coherent real-world simulation; the website keeps that aspiration separate from current example behaviour. The model illustrates PlaceOrder value propagation, request/reply correlation, dispatch success criteria and the no-products early exit; it does not run OpenAPI or Arazzo tooling, Specmatic, real services or coding agents. Real deployments still require integration, end-to-end, security, performance and production validation.
 
 Google Fonts are optional network requests with system fallbacks. No analytics, data collection or accounts are added. The GitHub Pages publication is public.
 
@@ -96,7 +97,7 @@ The core narrative applies to engineers, independently operating AI coding agent
 
 ## Architecture illustration and social sharing image
 
-`src/architecture.mjs` composes the approved architecture as native SVG using vector marks from `src/assets/logos/`. It shows OpenAPI, gRPC, GraphQL and AsyncAPI interfaces around a central Arazzo workflow-intent hub, with Kafka on the Shipping connection. The illustration is conceptual; it does not claim native Arazzo execution for every protocol.
+`src/architecture.mjs` composes the approved architecture as native SVG using vector marks from `src/assets/logos/`. It shows the five PlaceOrder interfaces around an Arazzo business-scenario hub: Location/gRPC, Products/GraphQL, Order messaging/AsyncAPI via Kafka, and Warehouse and Dispatch/OpenAPI. The illustration is conceptual; it does not claim native Arazzo execution for every protocol.
 
 The inline homepage illustration follows the site's light/dark switch. The build also exports `assets/architecture.svg` (system theme), `architecture-light.svg` and `architecture-dark.svg` as standalone vector assets. Mobile includes a readable text key.
 
@@ -104,12 +105,10 @@ All pages use the versioned `src/assets/social-preview-v2.png` for Open Graph an
 
 Run `npm ci` before development. After editing the illustration, run `npm run generate:social` to regenerate the committed social SVG and PNG, then `npm run build` and `npm test`. The generator uses Sharp as a development dependency and runs on macOS or Linux. Older preview assets are retained for existing cached links. Some platforms require their sharing inspector to refresh cached page metadata.
 
-## Worked Payment pilot
+## Worked PlaceOrder example
 
-The homepage follows the approved content selection: integration gap, mindset shift, Executable Architecture, principles, case evidence, complementary practices, first pilot and manifesto. The Executable Architecture section retains the local design’s green background. The agreed audience priority is an experienced engineer or architect; the primary reader outcome is being able to explain the philosophy and try one integration. The public philosophy remains tool-independent, with transparent Specmatic attribution. See `GLOSSARY.md` and `docs/adr/0001-tool-independent-philosophy.md` for the resolved language and positioning boundary.
+The homepage, architecture lesson, specifications, simulation and Get Started guide use the same PlaceOrder example. `examples/placeorder/` contains the reference workflow, scenario inputs and five interface contracts. The build renders those sources, copies individual downloads and creates a ZIP preserving their directory structure with `src/archive.mjs`.
 
-`src/pilot.mjs` renders the Get Started exercise. `examples/pilot/payment-service.mjs` and `verify-payment.mjs` are copied into generated downloads. The local check covers selected response properties and the authorisation decision. It neither parses OpenAPI nor executes Arazzo. Keep this scope explicit when extending the lesson. The conceptual homepage diagram uses multiple protocols, while this pilot selects an HTTP Payment interface.
+`src/pilot.mjs` documents the Docker command patterns supplied by the reference project. Actual execution requires Specmatic Enterprise and a licence; browser exploration does not. Do not claim an Enterprise run was performed from browser-model tests. Inspect scenario reports, including the source runner’s treatment of skipped steps, rather than relying only on exit status.
 
-Verification of this iteration included the aligned and intentional string-response failures with Node, and Specmatic Open Source v2.53.0 using the locally available official Docker image. Docker could not mount the Documents directory, so the same generated contract was copied to `/private/tmp` for the tool run. Both the successful and failing contract checks behaved as expected. Arazzo Enterprise execution was not run. This does not verify the complete checkout or production readiness.
-
-Browser inspection covered the homepage and Get Started at desktop (1440px) and mobile (390px) widths in light and dark themes. The preview returned HTTP 200. The reference scripts were exercised on Node.js 26.7.0; the supported contributor runtime remains Node.js 24 as configured in CI.
+The legacy Payment downloads are retained for existing URLs, independently of the PlaceOrder learning journey. Their scripts and HTTP tests remain compatibility checks.

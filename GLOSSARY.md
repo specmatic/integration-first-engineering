@@ -15,7 +15,7 @@ _Avoid_: Executable expectations
 Runnable interface expectations describing how an individual consumer and provider interact.
 
 **Executable workflow**:
-A runnable description of how service interactions contribute to a business outcome.
+A runnable description of business scenarios specifying how services interact, how data moves between them and what business outcome is expected.
 _Avoid_: Executable integration
 
 **Integration drift**:

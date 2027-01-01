@@ -23,7 +23,7 @@ Integration-First Engineering makes those interaction expectations executable be
 Executable Architecture brings together two levels of shared intent:
 
 - **Executable contracts:** how an individual consumer and provider should interact.
-- **Executable workflows:** how multiple services participate in a business workflow.
+- **Executable workflows:** runnable business scenarios describing how services interact, how data moves between them and what business outcome is expected.
 
 Describe interfaces, capture the workflow and execute the intended interactions against intelligent mocks. Teams can then implement services autonomously against the same expectations. Progressively replace mocks with real implementations while continuing to verify compatibility.
 
